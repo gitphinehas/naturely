@@ -121,4 +121,21 @@ h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-.navbar-collapse.show { animation: rise 0.25s ease both; }
+
+/* Mobile Navigation: Vollbild-Overlay mit zentrierten Menüpunkten (unter dem Bootstrap-Breakpoint sm) */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.navbar-toggler[aria-expanded='true'] {
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28243, 240, 230, 0.85%29' stroke-linecap='round' stroke-width='2' d='M6 6l18 18M24 6L6 24'/%3e%3c/svg%3e");
+}
+@media (max-width: 575.98px) {
+  html.nav-open { overflow: hidden; }
+  .site-navbar .navbar-brand, .site-navbar .navbar-toggler { position: relative; z-index: 2; } /* bleiben über dem Overlay bedienbar */
+  .site-navbar .navbar-collapse.show {
+    position: fixed; inset: 0; z-index: 1; overflow-y: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 5rem 1.5rem 2rem; background-color: var(--nat-forest); animation: fade 0.2s ease both;
+  }
+  .site-navbar .navbar-collapse.show .navbar-nav { align-items: center; text-align: center; gap: 0.5rem; margin: 0 !important; }
+  .site-navbar .navbar-collapse.show .nav-link { padding: 0.5rem 1rem; font: 600 1.75rem var(--nat-font-head); }
+  .site-navbar .navbar-collapse.show .btn { margin-top: 0.75rem; font-size: 1.15rem; }
+}
