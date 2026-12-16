@@ -1,9 +1,10 @@
 import { CONFIG } from '../config.js';
 
 export class ApiError extends Error {
-  constructor(message, kind = 'unknown') {
+  constructor(message, kind = 'unknown', status = null) {
     super(message);
     this.kind = kind; // 'network' | 'http' | 'parse' | 'timeout'
+    this.status = status; // HTTP-Statuscode (nur bei kind === 'http')
   }
 }
 
@@ -25,7 +26,7 @@ export async function fetchJson(url) {
     const msg = res.status === 429
       ? 'Zu viele Anfragen – bitte kurz warten.'
       : `Der Dienst meldet einen Fehler (HTTP ${res.status}).`;
-    throw new ApiError(msg, 'http');
+    throw new ApiError(msg, 'http', res.status);
   }
   try {
     return await res.json();

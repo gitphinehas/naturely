@@ -6,6 +6,7 @@
   <title>Naturbeobachtungen in deiner Umgebung – NATURELY</title>
   <meta name="description" content="NATURELY – Naturbeobachtungen in deiner Umgebung entdecken.">
   <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -63,15 +64,36 @@
       </section>
 
       <section aria-labelledby="ergebnisse-titel">
-        <div class="d-flex flex-wrap justify-content-between align-items-baseline mt-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-5">
           <h2 id="ergebnisse-titel">Entdeckungen in deiner Nähe</h2>
-          <span id="count" class="text-body-secondary"></span>
+          <div class="d-flex align-items-center gap-3">
+            <span id="count" class="text-body-secondary"></span>
+            <button id="map-toggle" class="btn btn-outline-primary btn-sm" type="button" aria-expanded="true" aria-controls="map-col" hidden>Karte ausblenden</button>
+          </div>
         </div>
         <p id="status" class="status text-body-secondary" role="status" aria-live="polite">Gib einen Ort ein, um Beobachtungen zu finden.</p>
-        <ul id="results" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 list-unstyled my-3"></ul>
-        <div class="text-center"><button id="load-more" class="btn btn-outline-primary" type="button" hidden>Weitere Beobachtungen laden</button></div>
+
+        <div id="filter-bar" class="d-flex flex-wrap align-items-center gap-2 gap-md-3 mb-3" hidden>
+          <div id="category-chips" class="d-flex flex-nowrap flex-md-wrap gap-2 overflow-x-auto pb-1 flex-grow-1" role="group" aria-label="Nach Kategorie filtern"></div>
+          <div class="d-flex align-items-center gap-2 ms-md-auto">
+            <label class="form-label mb-0 small" for="sort">Sortieren</label>
+            <select id="sort" class="form-select form-select-sm w-auto"></select>
+            <button id="filter-reset" class="btn btn-link btn-sm px-1" type="button" hidden>Zurücksetzen</button>
+          </div>
+        </div>
+
+        <div id="results-layout" class="row g-4" hidden>
+          <div id="map-col" class="col-12 col-lg-5 order-first order-lg-last map-col">
+            <div id="map" class="map-box" role="region" aria-label="Karte der Beobachtungen"></div>
+            <p id="map-note" class="small text-danger-emphasis mb-0 mt-2" hidden>Die Kartenkacheln konnten nicht geladen werden. Prüfe deine Internetverbindung.</p>
+          </div>
+          <div id="list-col" class="col-12 col-lg-7">
+            <ul id="results" class="row row-cols-1 row-cols-sm-2 g-4 list-unstyled mb-0"></ul>
+            <div class="text-center mt-4"><button id="load-more" class="btn btn-outline-primary" type="button" hidden>Weitere Beobachtungen laden</button></div>
+          </div>
+        </div>
       </section>
-      <p class="small text-body-secondary mt-5 mb-4">Daten: <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">iNaturalist</a> · Geocoding: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>-Mitwirkende. Bildrechte liegen bei den jeweiligen Fotograf:innen.</p>
+      <p class="small text-body-secondary mt-5 mb-4">Daten: <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">iNaturalist</a> · Geocoding und Karte: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>-Mitwirkende. Bildrechte liegen bei den jeweiligen Fotograf:innen.</p>
     </div>
   </main>
 
@@ -89,6 +111,8 @@
   </footer>
 
   <script src="js/ui/nav.js" defer></script>
+  <script src="vendor/lodash/lodash.min.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

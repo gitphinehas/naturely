@@ -2,10 +2,13 @@ import { CONFIG } from '../config.js';
 import { fetchJson, ApiError } from './http.js';
 
 // API v2 liefert nur die angeforderten Felder (Rison-Syntax).
-const FIELDS =
-  '(id:!t,uri:!t,observed_on:!t,location:!t,' +
+const CORE_FIELDS =
+  'id:!t,uri:!t,observed_on:!t,location:!t,' +
   'photos:(url:!t,attribution:!t),' +
-  'taxon:(name:!t,preferred_common_name:!t,iconic_taxon_name:!t))';
+  'taxon:(name:!t,preferred_common_name:!t,iconic_taxon_name:!t)';
+// geoprivacy/taxon_geoprivacy: bei „obscured“ liegt der Kartenpunkt nur ungefähr (Schutz seltener Arten).
+const FIELDS = `(${CORE_FIELDS},geoprivacy:!t,taxon_geoprivacy:!t)`;
+const FIELDS_FALLBACK = `(${CORE_FIELDS})`;
 
 const CATEGORIES = {
   Aves: 'Vogel', Insecta: 'Insekt', Plantae: 'Pflanze', Fungi: 'Pilz',
@@ -36,6 +39,7 @@ function normalize(obs, center) {
     date: obs.observed_on ?? null,
     imageUrl: photo?.url ? photo.url.replace('/square.', '/medium.') : null,
     attribution: photo?.attribution ?? '',
+    obscured: [obs.geoprivacy, obs.taxon_geoprivacy].some((v) => v === 'obscured' || v === 'obscured_private'),
     lat: hasLoc ? lat : null,
     lng: hasLoc ? lng : null,
     distanceKm: hasLoc ? distanceKm(center.lat, center.lng, lat, lng) : null,
@@ -43,18 +47,28 @@ function normalize(obs, center) {
 }
 
 /** Eine Ergebnisseite abrufen. radius in km. */
-export async function fetchObservations({ lat, lng, radius, page = 1 }) {
-  const params = new URLSearchParams({
-    lat, lng, radius, page,
-    per_page: CONFIG.PER_PAGE,
-    photos: 'true',
-    quality_grade: 'research',
-    order_by: 'observed_on',
-    order: 'desc',
-    locale: 'de',
-    fields: FIELDS,
-  });
-  const data = await fetchJson(`${CONFIG.INAT_URL}?${params}`);
+export async function fetchObservations({ lat, lng, radius, page = 1, perPage = CONFIG.PER_PAGE_DESKTOP }) {
+  const query = (fields) =>
+    `${CONFIG.INAT_URL}?${new URLSearchParams({
+      lat, lng, radius, page,
+      per_page: perPage,
+      photos: 'true',
+      quality_grade: 'research',
+      order_by: 'observed_on',
+      order: 'desc',
+      locale: 'de',
+      fields,
+    })}`;
+
+  let data;
+  try {
+    data = await fetchJson(query(FIELDS));
+  } catch (err) {
+    // Schutz: Lehnt die API die optionalen Datenschutz-Felder ab (4xx außer 429), mit den Kernfeldern wiederholen.
+    const clientError = err.kind === 'http' && err.status >= 400 && err.status < 500 && err.status !== 429;
+    if (!clientError) throw err;
+    data = await fetchJson(query(FIELDS_FALLBACK));
+  }
   if (!data || !Array.isArray(data.results)) {
     throw new ApiError('Die Antwort des Dienstes war ungültig.', 'parse');
   }

@@ -14,12 +14,21 @@ export function formatDate(iso) {
   return d && !Number.isNaN(d.getTime()) ? dateFmt.format(d) : 'Datum unbekannt';
 }
 
+/** „3,2 km“, bei geschütztem Standort „ca. 3,2 km“. Leer, wenn kein Ort bekannt ist. */
+export function formatDistance(o) {
+  if (o.distanceKm == null) return '';
+  return `${o.obscured ? 'ca. ' : ''}${kmFmt.format(o.distanceKm)} km`;
+}
+
 const emptyMedia = () =>
   el('div', 'd-flex align-items-center justify-content-center text-body-secondary small', 'Kein Bild verfügbar');
 
 export function createCard(o, index = 0) {
   const li = el('li', 'col result-item');
+  li.dataset.id = o.id;
   li.style.setProperty('--i', index); // gestaffelte Einblend-Animation
+  // Animationsklasse nach dem Einblenden entfernen, damit Filtern/Sortieren sie nicht erneut abspielt
+  li.addEventListener('animationend', () => li.classList.remove('result-item'), { once: true });
   const card = el('article', 'card h-100 card-hover');
 
   const media = el('div', 'ratio ratio-4x3 overflow-hidden bg-moss card-media');
@@ -41,17 +50,35 @@ export function createCard(o, index = 0) {
   const latin = el('p', 'card-text fst-italic text-body-secondary', o.scientificName);
   body.append(meta, title, latin);
 
-  const foot = el('div', 'card-footer bg-transparent d-flex justify-content-between gap-2 small py-3');
-  foot.append(el('span', null, o.distanceKm != null ? `📍 ${kmFmt.format(o.distanceKm)} km entfernt` : 'Ort unbekannt'));
-  const link = el('a', 'stretched-link', 'Details ansehen →');
+  const foot = el('div', 'card-footer bg-transparent d-flex justify-content-between align-items-center gap-2 small py-3');
+  if (o.lat != null) {
+    // Die ganze Kachel ist klickbar (stretched-link), per Tastatur über diesen Button erreichbar.
+    const pick = el('button', 'btn btn-link p-0 text-start text-decoration-none stretched-link', `📍 ${formatDistance(o)} · Karte`);
+    pick.type = 'button';
+    pick.dataset.action = 'select';
+    pick.setAttribute('aria-pressed', 'false');
+    pick.setAttribute('aria-label', `${o.name} auf der Karte zeigen`);
+    foot.append(pick);
+  } else {
+    foot.append(el('span', 'text-body-secondary', 'Ort unbekannt'));
+  }
+  const link = el('a', 'position-relative z-2 text-nowrap', 'Details →');
   link.href = o.url; // TODO ZF03: eigene Detailansicht
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', `Details zu ${o.name} auf iNaturalist (neuer Tab)`);
   foot.append(link);
 
   card.append(media, body, foot);
   li.append(card);
   return li;
+}
+
+/** Kachel als ausgewählt markieren (Rahmen + aria-pressed am Button). */
+export function setCardSelected(li, selected) {
+  if (!li) return;
+  li.querySelector('.card')?.classList.toggle('is-selected', selected);
+  li.querySelector('[data-action="select"]')?.setAttribute('aria-pressed', String(selected));
 }
 
 /** Platzhalter-Kachel (Bootstrap „placeholder-glow“), solange die API antwortet. */
