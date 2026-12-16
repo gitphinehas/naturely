@@ -14,44 +14,60 @@ export function formatDate(iso) {
   return d && !Number.isNaN(d.getTime()) ? dateFmt.format(d) : 'Datum unbekannt';
 }
 
-export function createCard(o) {
-  const li = el('li');
-  const card = el('article', 'card');
+const emptyMedia = () =>
+  el('div', 'd-flex align-items-center justify-content-center text-body-secondary small', 'Kein Bild verfügbar');
 
-  const media = el('div', 'card__media');
+export function createCard(o, index = 0) {
+  const li = el('li', 'col result-item');
+  li.style.setProperty('--i', index); // gestaffelte Einblend-Animation
+  const card = el('article', 'card h-100 card-hover');
+
+  const media = el('div', 'ratio ratio-4x3 overflow-hidden bg-moss card-media');
   if (o.imageUrl) {
-    const img = el('img');
+    const img = el('img', 'object-fit-cover');
     img.src = o.imageUrl;
     img.alt = `${o.name}${o.scientificName ? ` (${o.scientificName})` : ''}`;
     img.loading = 'lazy';
-    img.addEventListener('error', () => {
-      img.remove();
-      media.classList.add('card__media--empty');
-      media.textContent = 'Kein Bild verfügbar';
-    });
+    img.addEventListener('error', () => img.replaceWith(emptyMedia()));
     media.append(img);
   } else {
-    media.classList.add('card__media--empty');
-    media.textContent = 'Kein Bild verfügbar';
+    media.append(emptyMedia());
   }
 
-  const body = el('div', 'card__body');
-  const meta = el('div', 'card__meta');
-  meta.append(el('span', 'badge', o.category), el('time', null, formatDate(o.date)));
-  const title = el('h3', 'card__title', o.name);
-  const latin = el('p', 'card__latin', o.scientificName);
+  const body = el('div', 'card-body d-flex flex-column');
+  const meta = el('div', 'd-flex justify-content-between align-items-center gap-2 small text-body-secondary');
+  meta.append(el('span', 'badge rounded-pill text-bg-moss', o.category), el('time', null, formatDate(o.date)));
+  const title = el('h3', 'card-title h5 mt-3 mb-1', o.name);
+  const latin = el('p', 'card-text fst-italic text-body-secondary', o.scientificName);
+  body.append(meta, title, latin);
 
-  const foot = el('div', 'card__foot');
-  foot.append(
-    el('span', null, o.distanceKm != null ? `📍 ${kmFmt.format(o.distanceKm)} km entfernt` : 'Ort unbekannt')
-  );
-  const link = el('a', null, 'Details ansehen →');
+  const foot = el('div', 'card-footer bg-transparent d-flex justify-content-between gap-2 small py-3');
+  foot.append(el('span', null, o.distanceKm != null ? `📍 ${kmFmt.format(o.distanceKm)} km entfernt` : 'Ort unbekannt'));
+  const link = el('a', 'stretched-link', 'Details ansehen →');
   link.href = o.url; // TODO ZF03: eigene Detailansicht
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   foot.append(link);
 
-  body.append(meta, title, latin, foot);
+  card.append(media, body, foot);
+  li.append(card);
+  return li;
+}
+
+/** Platzhalter-Kachel (Bootstrap „placeholder-glow“), solange die API antwortet. */
+export function createSkeleton(index = 0) {
+  const li = el('li', 'col result-item');
+  li.style.setProperty('--i', index);
+  li.setAttribute('aria-hidden', 'true');
+  const card = el('div', 'card h-100 placeholder-glow');
+  const media = el('div', 'ratio ratio-4x3');
+  media.append(el('span', 'placeholder'));
+  const body = el('div', 'card-body');
+  for (const w of ['col-4', 'col-8', 'col-6']) {
+    const p = el('p', 'card-text');
+    p.append(el('span', `placeholder ${w}`));
+    body.append(p);
+  }
   card.append(media, body);
   li.append(card);
   return li;

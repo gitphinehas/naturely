@@ -1,0 +1,124 @@
+/* NATURELY – Theme für Bootstrap 5.3
+   Wird NACH vendor/bootstrap/css/bootstrap.min.css geladen und überschreibt nur Bootstrap-Variablen
+   sowie wenige eigene Komponenten. Aufbau: 1 Schriften · 2 Variablen · 3 Basis · 4 Buttons · 5 Formulare
+   · 6 Navbar/Footer · 7 Startseite/Karten · 8 Animationen */
+
+/* 1 Schriften (lokal, DSGVO: kein Google-CDN) */
+@font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-display: swap;
+  src: url('../assets/fonts/DMSans-Variable.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 400 900; font-display: swap;
+  src: url('../assets/fonts/PlayfairDisplay-Variable.woff2') format('woff2'); }
+
+/* 2 Variablen: Farbwelt des Designkonzepts + Bootstrap-Variablen */
+:root {
+  --nat-forest: #233d32; --nat-sage: #54745a; --nat-moss: #a5b49a; --nat-cream: #f3f0e6;
+  --nat-ochre: #d69a58; --nat-white: #fffdf8;
+  --nat-font-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --nat-shadow: 0 2px 10px rgb(35 61 50 / 0.5);
+
+  --bs-body-font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-line-height: 1.6;
+  --bs-body-color: #1f2a24; --bs-body-color-rgb: 31, 42, 36;
+  --bs-body-bg: var(--nat-cream); --bs-body-bg-rgb: 243, 240, 230;
+  --bs-heading-color: var(--nat-forest);
+  --bs-link-color: var(--nat-sage); --bs-link-color-rgb: 84, 116, 90;
+  --bs-link-hover-color: var(--nat-forest); --bs-link-hover-color-rgb: 35, 61, 50;
+  --bs-primary: var(--nat-forest); --bs-primary-rgb: 35, 61, 50;
+  --bs-border-color: #d9d4c4;
+  --bs-border-radius: 0.625rem; --bs-border-radius-lg: 0.875rem;
+  --bs-highlight-bg: #fbe9cf;
+  /* Validierungsfarben mit ausreichendem Kontrast auf hellem Grund */
+  --bs-form-valid-color: #146c43; --bs-form-valid-border-color: #146c43;
+  --bs-form-invalid-color: #b02a37; --bs-form-invalid-border-color: #b02a37;
+}
+
+/* 3 Basis */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .navbar-brand { font-family: var(--nat-font-head); }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+:focus-visible { outline: 3px solid var(--nat-ochre); outline-offset: 2px; }
+.bg-moss { background-color: var(--nat-moss); }
+.text-bg-moss { background-color: var(--nat-moss); color: var(--nat-forest); }
+.text-moss { color: var(--nat-moss); }
+.status { min-height: 1.5em; }
+
+/* 4 Buttons: Bootstrap-Varianten umgefärbt, Pillenform wie im Konzept */
+.btn { --bs-btn-border-radius: 50rem; --bs-btn-font-weight: 600; }
+.btn:not(.btn-sm) { --bs-btn-padding-x: 1.5rem; --bs-btn-padding-y: 0.65rem; }
+.btn-primary {
+  --bs-btn-color: var(--nat-cream); --bs-btn-bg: var(--nat-forest); --bs-btn-border-color: var(--nat-forest);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--nat-sage); --bs-btn-hover-border-color: var(--nat-sage);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #1a2f26; --bs-btn-active-border-color: #1a2f26;
+  --bs-btn-disabled-bg: var(--nat-forest); --bs-btn-disabled-border-color: var(--nat-forest);
+  --bs-btn-focus-shadow-rgb: 84, 116, 90;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--nat-forest); --bs-btn-border-color: var(--nat-forest);
+  --bs-btn-hover-color: var(--nat-cream); --bs-btn-hover-bg: var(--nat-forest); --bs-btn-hover-border-color: var(--nat-forest);
+  --bs-btn-active-color: var(--nat-cream); --bs-btn-active-bg: var(--nat-forest); --bs-btn-active-border-color: var(--nat-forest);
+  --bs-btn-disabled-color: var(--nat-forest); --bs-btn-disabled-border-color: var(--nat-forest);
+  --bs-btn-focus-shadow-rgb: 84, 116, 90;
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--nat-forest); --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--nat-forest); --bs-btn-hover-bg: var(--nat-moss); --bs-btn-hover-border-color: var(--nat-moss);
+  --bs-btn-active-color: var(--nat-forest); --bs-btn-active-bg: var(--nat-moss); --bs-btn-active-border-color: var(--nat-moss);
+  --bs-btn-focus-shadow-rgb: 84, 116, 90;
+}
+.btn-accent {
+  --bs-btn-color: var(--nat-forest); --bs-btn-bg: var(--nat-ochre); --bs-btn-border-color: var(--nat-ochre);
+  --bs-btn-hover-color: var(--nat-forest); --bs-btn-hover-bg: #e2ab6c; --bs-btn-hover-border-color: #e2ab6c;
+  --bs-btn-active-color: var(--nat-forest); --bs-btn-active-bg: #c98a47; --bs-btn-active-border-color: #c98a47;
+  --bs-btn-focus-shadow-rgb: 214, 154, 88;
+}
+
+/* 5 Formulare */
+.form-label, legend.form-label { font-weight: 600; color: var(--nat-forest); }
+.form-control, .form-select { background-color: var(--nat-white); }
+.form-control:focus, .form-select:focus { border-color: var(--nat-sage); box-shadow: 0 0 0 0.25rem rgb(84 116 90 / 0.25); }
+.form-check-input:checked { background-color: var(--nat-forest); border-color: var(--nat-forest); }
+.form-check-input:focus { border-color: var(--nat-sage); box-shadow: 0 0 0 0.25rem rgb(84 116 90 / 0.25); }
+.req { color: var(--bs-form-invalid-color); font-weight: 700; margin-left: 0.15rem; }
+.pw-rules li::before { content: '○'; display: inline-block; width: 1.4em; }
+.pw-rules li.is-met { color: var(--bs-form-valid-color); }
+.pw-rules li.is-met::before { content: '✓'; }
+
+/* 6 Navbar und Footer */
+.site-navbar {
+  --bs-navbar-padding-y: 0.8rem; min-height: 4.5rem; background-color: var(--nat-forest);
+  --bs-navbar-brand-color: var(--nat-cream); --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-color: rgb(243 240 230 / 0.85); --bs-navbar-hover-color: #fff; --bs-navbar-active-color: #fff;
+  --bs-navbar-toggler-border-color: rgb(243 240 230 / 0.4);
+}
+.site-navbar .navbar-brand { font-weight: 700; font-size: 1.4rem; letter-spacing: 0.08em; }
+.site-navbar .nav-link { position: relative; }
+.site-navbar .nav-link::after {
+  content: ''; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.25rem; height: 2px;
+  background: var(--nat-ochre); transform: scaleX(0); transition: transform 0.2s ease;
+}
+.site-navbar .nav-link:hover::after, .site-navbar .nav-link.active::after { transform: scaleX(1); }
+.site-footer { color: var(--nat-moss); }
+.site-footer .nav { --bs-nav-link-color: var(--nat-cream); --bs-nav-link-hover-color: #fff; }
+
+/* 7 Startseite und Kacheln */
+.hero { background-color: var(--nat-forest); color: var(--nat-cream); }
+.hero h1 { color: inherit; }
+.hero .lead { color: var(--nat-moss); }
+.search-card { margin-top: -2rem; position: relative; z-index: 1; }
+.card { --bs-card-bg: var(--nat-white); --bs-card-border-width: 0; --bs-card-border-radius: 14px;
+  --bs-card-inner-border-radius: 14px; box-shadow: var(--nat-shadow); }
+.card-footer { border-top: 1px solid var(--bs-border-color); }
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgb(35 61 50 / 0.3); }
+.card-hover .card-media img { transition: transform 0.4s ease; }
+.card-hover:hover .card-media img { transform: scale(1.06); }
+
+/* 8 Animationen */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.anim-rise { animation: rise 0.45s ease both; }
+.hero .container > * { animation: rise 0.6s ease both; }
+.hero .container > :nth-child(2) { animation-delay: 0.12s; }
+.result-item { animation: rise 0.45s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.navbar-collapse.show { animation: rise 0.25s ease both; }

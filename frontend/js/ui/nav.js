@@ -1,35 +1,30 @@
-/* Burger-Menü: öffnet/schließt die Navigation auf kleinen Bildschirmen */
+/* Mobile Navigation: schaltet die Bootstrap-Klasse "show" an #site-nav um.
+   Es wird nur das CSS von Bootstrap genutzt, kein Bootstrap-JavaScript (Vorgabe aus CONCEPT.md). */
 (() => {
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.getElementById('site-nav');
-  if (!toggle || !nav) return;
-
-  // Ohne JS bleibt die Navigation sichtbar (Progressive Enhancement)
-  document.documentElement.classList.add('js');
-
-  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const toggler = document.querySelector('.navbar-toggler');
+  const menu = document.getElementById('site-nav');
+  if (!toggler || !menu) return;
 
   const setOpen = (open) => {
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    menu.classList.toggle('show', open);
+    toggler.setAttribute('aria-expanded', String(open));
   };
 
-  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  toggler.addEventListener('click', () => setOpen(!menu.classList.contains('show')));
 
-  // Menü schließen nach Klick auf einen Link
-  nav.addEventListener('click', (e) => {
+  // Menü schließen nach Klick auf einen Link (wichtig bei #suche auf der Startseite)
+  menu.addEventListener('click', (e) => {
     if (e.target.closest('a')) setOpen(false);
   });
 
   // Escape schließt das Menü und setzt den Fokus zurück
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen()) {
+    if (e.key === 'Escape' && menu.classList.contains('show')) {
       setOpen(false);
-      toggle.focus();
+      toggler.focus();
     }
   });
 
-  // Beim Wechsel zur Desktop-Ansicht zurücksetzen
-  window.matchMedia('(max-width: 600px)').addEventListener('change', () => setOpen(false));
+  // Beim Wechsel zur Desktop-Ansicht (Bootstrap-Breakpoint sm = 576px) zurücksetzen
+  window.matchMedia('(min-width: 576px)').addEventListener('change', () => setOpen(false));
 })();

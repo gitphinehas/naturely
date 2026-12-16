@@ -5,62 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Datenschutzerklärung – NATURELY</title>
   <meta name="description" content="NATURELY – Naturbeobachtungen in deiner Umgebung entdecken.">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/ui/nav.js" defer></script>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="">NATURELY</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
-        <ul class="nav">
-        <li><a href="index.html#suche">Entdecken</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a class="btn btn--accent" href="registrierung.html">Registrieren</a></li>
-        </ul>
-      </nav>
-    </div>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 rounded bg-dark text-white z-3" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-sm site-navbar" data-bs-theme="dark" aria-label="Hauptnavigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/images/logo.svg" alt="" width="28" height="28">NATURELY</a>
+        <button class="navbar-toggler" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen oder schließen">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav ms-auto align-items-sm-center gap-sm-2">
+          <li class="nav-item"><a class="nav-link" href="index.html#suche">Entdecken</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item mt-2 mt-sm-0"><a class="btn btn-accent" href="registrierung.html">Registrieren</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main id="inhalt">
-    <div class="wrap page"><article class="prose">
-      <h1>Datenschutzerklärung</h1>
+  <main id="inhalt" class="flex-grow-1">
+    <div class="container py-5">
+      <article class="col-lg-8">
+      <h1 class="mb-3">Datenschutzerklärung</h1>
       <p><strong>Hinweis:</strong> Entwurf für den ersten Meilenstein – inhaltlich prüfen und beim Anbinden von Registrierung und Datenbank erweitern.</p>
-      <h2>1. Verantwortlicher</h2>
-      <p><span class="placeholder">Name, Anschrift, E-Mail</span></p>
-      <h2>2. Hosting und Server-Logfiles</h2>
-      <p><span class="placeholder">Hosting-Anbieter</span> Beim Aufruf der Seite werden technisch notwendige Daten (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite) verarbeitet.</p>
-      <h2>3. Externe Dienste bei der Suche</h2>
+      <h2 class="h4 mt-4">1. Verantwortlicher</h2>
+      <p><mark>Name, Anschrift, E-Mail</mark></p>
+      <h2 class="h4 mt-4">2. Hosting und Server-Logfiles</h2>
+      <p><mark>Hosting-Anbieter</mark> Beim Aufruf der Seite werden technisch notwendige Daten (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite) verarbeitet.</p>
+      <h2 class="h4 mt-4">3. Externe Dienste bei der Suche</h2>
       <p>Bei einer Suche sendet dein Browser Anfragen direkt an Drittdienste, wodurch deine IP-Adresse an diese übermittelt wird:</p>
       <ul>
         <li><strong>OpenStreetMap Nominatim</strong> (OpenStreetMap Foundation): Umwandlung deiner Eingabe in Koordinaten.</li>
         <li><strong>iNaturalist</strong>: Abruf der Beobachtungen im gewählten Umkreis. Auch Fotos werden von dort geladen.</li>
       </ul>
-      <h2>4. Schriftarten</h2>
+      <h2 class="h4 mt-4">4. Schriftarten</h2>
       <p>Schriften werden lokal vom eigenen Server ausgeliefert, es erfolgt keine Verbindung zu Google.</p>
-      <h2>5. Registrierung und Kontakt</h2>
+      <h2 class="h4 mt-4">5. Registrierung und Kontakt</h2>
       <p>Diese Funktionen sind noch nicht aktiv. Sobald sie es sind, wird hier beschrieben, welche Daten gespeichert werden, wie lange und auf welcher Rechtsgrundlage.</p>
-      <h2>6. Deine Rechte</h2>
+      <h2 class="h4 mt-4">6. Deine Rechte</h2>
       <p>Du hast Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde.</p>
-    </article></div>
+    </article>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© 2026 NATURELY</p>
-      <nav aria-label="Rechtliches"><ul>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul></nav>
+  <footer class="site-footer bg-primary py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="mb-0">© 2026 NATURELY</p>
+      <nav aria-label="Rechtliches">
+        <ul class="nav gap-2">
+          <li class="nav-item"><a class="nav-link px-2" href="impressum.html">Impressum</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="datenschutz.html">Datenschutz</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
+
+  <script src="js/ui/nav.js" defer></script>
 </body>
 </html>

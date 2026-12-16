@@ -5,54 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impressum – NATURELY</title>
   <meta name="description" content="NATURELY – Naturbeobachtungen in deiner Umgebung entdecken.">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/ui/nav.js" defer></script>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="">NATURELY</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
-        <ul class="nav">
-        <li><a href="index.html#suche">Entdecken</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a class="btn btn--accent" href="registrierung.html">Registrieren</a></li>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 rounded bg-dark text-white z-3" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-sm site-navbar" data-bs-theme="dark" aria-label="Hauptnavigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/images/logo.svg" alt="" width="28" height="28">NATURELY</a>
+        <button class="navbar-toggler" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen oder schließen">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav ms-auto align-items-sm-center gap-sm-2">
+          <li class="nav-item"><a class="nav-link" href="index.html#suche">Entdecken</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item mt-2 mt-sm-0"><a class="btn btn-accent" href="registrierung.html">Registrieren</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inhalt" class="flex-grow-1">
+    <div class="container py-5">
+      <article class="col-lg-8">
+      <h1 class="mb-3">Impressum</h1>
+      <p><strong>Hinweis:</strong> Platzhalter im Rahmen dieses Uni-Projekts</p>
+      <h2 class="h4 mt-4">Angaben gemäß § 5 DDG</h2>
+      <p><mark>Vorname Nachname</mark><br><mark>Straße Nr.</mark><br><mark>PLZ Ort</mark></p>
+      <h2 class="h4 mt-4">Kontakt</h2>
+      <p>E-Mail: <mark>kontakt@naturely.de</mark></p>
+      <h2 class="h4 mt-4">Projekthinweis</h2>
+      <p>Dies ist ein nichtkommerzielles Studienprojekt an der <mark>HTW Berlin | MA BUI</mark>.</p>
+      <h2 class="h4 mt-4">Bildnachweise und Datenquellen</h2>
+      <p>Beobachtungsdaten und Fotos stammen von <a href="https://www.inaturalist.org/">iNaturalist</a> und stehen unter den von den Urheber:innen gewählten Lizenzen. Kartendaten und Geocoding: © OpenStreetMap-Mitwirkende.</p>
+    </article>
+    </div>
+  </main>
+
+  <footer class="site-footer bg-primary py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="mb-0">© 2026 NATURELY</p>
+      <nav aria-label="Rechtliches">
+        <ul class="nav gap-2">
+          <li class="nav-item"><a class="nav-link px-2" href="impressum.html">Impressum</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="datenschutz.html">Datenschutz</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="kontakt.html">Kontakt</a></li>
         </ul>
       </nav>
     </div>
-  </header>
-
-  <main id="inhalt">
-    <div class="wrap page"><article class="prose">
-      <h1>Impressum</h1>
-      <p><strong>Hinweis:</strong> Platzhalter im Rahmen dieses Uni-Projekts</p>
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <p><span class="placeholder">Vorname Nachname</span><br><span class="placeholder">Straße Nr.</span><br><span class="placeholder">PLZ Ort</span></p>
-      <h2>Kontakt</h2>
-      <p>E-Mail: <span class="placeholder">kontakt@naturely.de</span></p>
-      <h2>Projekthinweis</h2>
-      <p>Dies ist ein nichtkommerzielles Studienprojekt an der <span class="placeholder">HTW Berlin | MA BUI</span>.</p>
-      <h2>Bildnachweise und Datenquellen</h2>
-      <p>Beobachtungsdaten und Fotos stammen von <a href="https://www.inaturalist.org/">iNaturalist</a> und stehen unter den von den Urheber:innen gewählten Lizenzen. Kartendaten und Geocoding: © OpenStreetMap-Mitwirkende.</p>
-    </article></div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© 2026 NATURELY</p>
-      <nav aria-label="Rechtliches"><ul>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul></nav>
-    </div>
   </footer>
+
+  <script src="js/ui/nav.js" defer></script>
 </body>
 </html>

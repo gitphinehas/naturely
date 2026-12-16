@@ -5,59 +5,148 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registrierung – NATURELY</title>
   <meta name="description" content="NATURELY – Naturbeobachtungen in deiner Umgebung entdecken.">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/ui/nav.js" defer></script>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="">NATURELY</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
-        <ul class="nav">
-        <li><a href="index.html#suche">Entdecken</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a class="btn btn--accent" href="registrierung.html">Registrieren</a></li>
-        </ul>
-      </nav>
-    </div>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 rounded bg-dark text-white z-3" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-sm site-navbar" data-bs-theme="dark" aria-label="Hauptnavigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/images/logo.svg" alt="" width="28" height="28">NATURELY</a>
+        <button class="navbar-toggler" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen oder schließen">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav ms-auto align-items-sm-center gap-sm-2">
+          <li class="nav-item"><a class="nav-link" href="index.html#suche">Entdecken</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item mt-2 mt-sm-0"><a class="btn btn-accent" href="registrierung.html" aria-current="page">Registrieren</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main id="inhalt">
-    <div class="wrap page">
-      <div class="panel narrow">
-        <h1>Konto erstellen</h1>
-        <p>Registriere dich, um später eigene Beobachtungen einzutragen. (Formular noch ohne Funktion.)</p>
-        <form data-static action="#" method="post">
-          <div class="field"><label for="name">Anzeigename</label><input id="name" name="name" type="text" required autocomplete="nickname"></div>
-          <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="password">Passwort</label><input id="password" name="password" type="password" required minlength="8" autocomplete="new-password"></div>
-          <div class="field"><label for="password2">Passwort wiederholen</label><input id="password2" name="password2" type="password" required minlength="8" autocomplete="new-password"></div>
-          <div class="field"><label class="check"><input type="checkbox" name="privacy" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen.</span></label></div>
-          <button class="btn" type="submit">Registrieren</button>
-          <p class="form-note" role="status"></p>
-        </form>
-        <p>Bereits registriert? <a href="login.html">Zum Login</a></p>
+  <main id="inhalt" class="flex-grow-1">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-6">
+          <div class="card anim-rise">
+            <div class="card-body p-4 p-md-5">
+              <h1 class="h2">Konto erstellen</h1>
+              <p class="text-body-secondary">Registriere dich, um später eigene Beobachtungen mit Fotos einzutragen.</p>
+              <p class="small mb-4"><span class="req" aria-hidden="true">*</span> = Pflichtfeld. Alle anderen Felder sind optional.</p>
+              <form id="register-form" novalidate data-validate data-success="Alle Eingaben sind gültig. Die Registrierung ist noch nicht angebunden, es wurden keine Daten gesendet.">
+                <div class="form-status mb-3" aria-live="polite"></div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="displayName">Anzeigename <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <input class="form-control" id="displayName" name="displayName" type="text" required minlength="3" maxlength="30" pattern="[\p{L}\p{N}_\-]{3,30}" autocomplete="nickname" spellcheck="false" aria-describedby="displayName-hint displayName-feedback">
+        <div class="form-text" id="displayName-hint">Wird öffentlich bei deinen Beobachtungen angezeigt. 3–30 Zeichen: Buchstaben, Zahlen, _ und -.</div>
+        <div class="invalid-feedback" id="displayName-feedback"></div>
+      </div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="email">E-Mail-Adresse <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <input class="form-control" id="email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" aria-describedby="email-hint email-feedback">
+        <div class="form-text" id="email-hint">Für die Anmeldung und wichtige Hinweise. Wird nicht veröffentlicht.</div>
+        <div class="invalid-feedback" id="email-feedback"></div>
+      </div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="password">Passwort <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <div class="input-group has-validation">
+          <input class="form-control" id="password" name="password" type="password" required minlength="8" maxlength="128" pattern="(?=.*\p{L})(?=.*\d).{8,128}" autocomplete="new-password" aria-describedby="password-rules password-feedback">
+          <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-controls="password" aria-pressed="false" hidden>Anzeigen</button>
+          <div class="invalid-feedback" id="password-feedback"></div>
+        </div>
+        <ul class="list-unstyled small text-body-secondary mt-2 mb-0 pw-rules" id="password-rules" aria-label="Passwortregeln">
+          <li data-rule="length">Mindestens 8 Zeichen</li>
+          <li data-rule="letter">Mindestens ein Buchstabe</li>
+          <li data-rule="digit">Mindestens eine Zahl</li>
+        </ul>
+      </div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="passwordConfirm">Passwort bestätigen <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <div class="input-group has-validation">
+          <input class="form-control" id="passwordConfirm" name="passwordConfirm" type="password" required maxlength="128" autocomplete="new-password" aria-describedby="passwordConfirm-feedback">
+          <button class="btn btn-outline-secondary" type="button" data-toggle-password="passwordConfirm" aria-controls="passwordConfirm" aria-pressed="false" hidden>Anzeigen</button>
+          <div class="invalid-feedback" id="passwordConfirm-feedback"></div>
+        </div>
+      </div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="location">Wohnort <span class="text-body-secondary fw-normal">(optional)</span></label>
+        <input class="form-control" id="location" name="location" type="text" maxlength="80" pattern=".*\S.*" autocomplete="address-level2" aria-describedby="location-hint location-feedback">
+        <div class="form-text" id="location-hint">Damit können wir die Suche später für dich vorausfüllen.</div>
+        <div class="invalid-feedback" id="location-feedback"></div>
+      </div>
+      <fieldset class="mb-3">
+        <legend class="form-label fs-6">Was beobachtest du am liebsten? <span class="text-body-secondary fw-normal">(optional)</span></legend>
+        <div class="d-flex flex-wrap gap-2">
+            <input type="checkbox" class="btn-check" id="int-birds" name="interests" value="birds" autocomplete="off">
+            <label class="btn btn-outline-primary btn-sm" for="int-birds">Vögel</label>
+            <input type="checkbox" class="btn-check" id="int-plants" name="interests" value="plants" autocomplete="off">
+            <label class="btn btn-outline-primary btn-sm" for="int-plants">Pflanzen</label>
+            <input type="checkbox" class="btn-check" id="int-insects" name="interests" value="insects" autocomplete="off">
+            <label class="btn btn-outline-primary btn-sm" for="int-insects">Insekten</label>
+            <input type="checkbox" class="btn-check" id="int-fungi" name="interests" value="fungi" autocomplete="off">
+            <label class="btn btn-outline-primary btn-sm" for="int-fungi">Pilze</label>
+            <input type="checkbox" class="btn-check" id="int-mammals" name="interests" value="mammals" autocomplete="off">
+            <label class="btn btn-outline-primary btn-sm" for="int-mammals">Säugetiere</label>
+            <input type="checkbox" class="btn-check" id="int-herps" name="interests" value="herps" autocomplete="off">
+            <label class="btn btn-outline-primary btn-sm" for="int-herps">Amphibien &amp; Reptilien</label>
+        </div>
+      </fieldset>
+      <fieldset class="mb-3" data-field aria-describedby="photoLicense-hint">
+        <legend class="form-label fs-6">Standard-Lizenz für deine Fotos <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></legend>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="photoLicense" id="lic-cc-by" value="cc-by" required>
+          <label class="form-check-label" for="lic-cc-by"><strong>CC BY</strong> – Andere dürfen deine Fotos verwenden, wenn sie dich nennen.</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="photoLicense" id="lic-cc-by-nc" value="cc-by-nc" required>
+          <label class="form-check-label" for="lic-cc-by-nc"><strong>CC BY-NC</strong> – Wie CC BY, aber nur nicht-kommerziell.</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="photoLicense" id="lic-cc0" value="cc0" required>
+          <label class="form-check-label" for="lic-cc0"><strong>CC0</strong> – Du gibst deine Fotos ohne Bedingungen frei.</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="photoLicense" id="lic-arr" value="arr" required>
+          <label class="form-check-label" for="lic-arr"><strong>Alle Rechte vorbehalten</strong> – Niemand darf deine Fotos ohne deine Erlaubnis verwenden.</label>
+          <div class="invalid-feedback" id="photoLicense-feedback"></div>
+        </div>
+        <div class="form-text" id="photoLicense-hint">Gilt für Fotos, die du später hochlädst. Du kannst sie bei jeder Beobachtung ändern.</div>
+      </fieldset>
+      <div class="form-check mb-4" data-field>
+        <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required aria-describedby="privacy-feedback">
+        <label class="form-check-label" for="privacy">Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen. <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <div class="invalid-feedback" id="privacy-feedback"></div>
+      </div>
+                <button class="btn btn-primary w-100" type="submit">Konto erstellen</button>
+              </form>
+              <p class="mt-4 mb-0 text-center">Bereits registriert? <a href="login.html">Zum Login</a></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© 2026 NATURELY</p>
-      <nav aria-label="Rechtliches"><ul>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul></nav>
+  <footer class="site-footer bg-primary py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="mb-0">© 2026 NATURELY</p>
+      <nav aria-label="Rechtliches">
+        <ul class="nav gap-2">
+          <li class="nav-item"><a class="nav-link px-2" href="impressum.html">Impressum</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="datenschutz.html">Datenschutz</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
+
+  <script src="js/ui/nav.js" defer></script>
   <script type="module" src="js/forms.js"></script>
 </body>
 </html>

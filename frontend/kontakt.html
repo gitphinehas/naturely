@@ -5,57 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt – NATURELY</title>
   <meta name="description" content="NATURELY – Naturbeobachtungen in deiner Umgebung entdecken.">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/ui/nav.js" defer></script>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <header class="site-header">
-    <div class="wrap">
-    <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="">NATURELY</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
-        <ul class="nav">
-        <li><a href="index.html#suche">Entdecken</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a class="btn btn--accent" href="registrierung.html">Registrieren</a></li>
-        </ul>
-      </nav>
-    </div>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 rounded bg-dark text-white z-3" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-sm site-navbar" data-bs-theme="dark" aria-label="Hauptnavigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/images/logo.svg" alt="" width="28" height="28">NATURELY</a>
+        <button class="navbar-toggler" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen oder schließen">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav ms-auto align-items-sm-center gap-sm-2">
+          <li class="nav-item"><a class="nav-link" href="index.html#suche">Entdecken</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="kontakt.html">Kontakt</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item mt-2 mt-sm-0"><a class="btn btn-accent" href="registrierung.html">Registrieren</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main id="inhalt">
-    <div class="wrap page">
-      <div class="panel narrow">
-        <h1>Kontakt</h1>
-        <p>Fragen oder Feedback? Schreib uns.</p>
-        <form data-static action="#" method="post">
-          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
-          <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="message">Nachricht</label><textarea id="message" name="message" rows="6" required></textarea></div>
-          <button class="btn" type="submit">Nachricht senden</button>
-          <p class="form-note" role="status"></p>
-        </form>
-        <p>Oder per E-Mail: <span class="placeholder">kontakt@naturely.de</span></p>
+  <main id="inhalt" class="flex-grow-1">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+          <div class="card anim-rise">
+            <div class="card-body p-4 p-md-5">
+              <h1 class="h2">Kontakt</h1>
+              <p class="text-body-secondary">Fragen oder Feedback? Schreib uns.</p>
+              <p class="small mb-4"><span class="req" aria-hidden="true">*</span> = Pflichtfeld. Alle anderen Felder sind optional.</p>
+              <form id="contact-form" novalidate data-validate data-success="Deine Nachricht ist vollständig. Das Formular ist noch nicht angebunden, es wurden keine Daten gesendet.">
+                <div class="form-status mb-3" aria-live="polite"></div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="name">Name <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <input class="form-control" id="name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="name-feedback">
+        <div class="invalid-feedback" id="name-feedback"></div>
+      </div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="email">E-Mail-Adresse <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <input class="form-control" id="email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" aria-describedby="email-hint email-feedback">
+        <div class="form-text" id="email-hint">Darüber antworten wir dir.</div>
+        <div class="invalid-feedback" id="email-feedback"></div>
+      </div>
+      <div class="mb-3" data-field>
+        <label class="form-label" for="message">Nachricht <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <textarea class="form-control" id="message" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="message-feedback"></textarea>
+        <div class="invalid-feedback" id="message-feedback"></div>
+      </div>
+      <div class="form-check mb-4" data-field>
+        <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required aria-describedby="privacy-feedback">
+        <label class="form-check-label" for="privacy">Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen. <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (Pflichtfeld)</span></label>
+        <div class="invalid-feedback" id="privacy-feedback"></div>
+      </div>
+                <button class="btn btn-primary w-100" type="submit">Nachricht senden</button>
+              </form>
+              <p class="mt-4 mb-0 text-center">Oder per E-Mail: <mark>kontakt@naturely.de</mark></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© 2026 NATURELY</p>
-      <nav aria-label="Rechtliches"><ul>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul></nav>
+  <footer class="site-footer bg-primary py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="mb-0">© 2026 NATURELY</p>
+      <nav aria-label="Rechtliches">
+        <ul class="nav gap-2">
+          <li class="nav-item"><a class="nav-link px-2" href="impressum.html">Impressum</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="datenschutz.html">Datenschutz</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
+
+  <script src="js/ui/nav.js" defer></script>
   <script type="module" src="js/forms.js"></script>
 </body>
 </html>
