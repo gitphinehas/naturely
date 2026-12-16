@@ -10,6 +10,7 @@ const $ = (id) => document.getElementById(id);
 const form = $('search-form');
 const input = $('address');
 const radiusSel = $('radius');
+const periodSel = $('period');
 const grid = $('results');
 const status = $('status');
 const count = $('count');
@@ -31,7 +32,7 @@ const GRID = 'row row-cols-1 row-cols-sm-2 g-4 list-unstyled mb-0';
 const GRID_FULL = `${GRID} row-cols-lg-3 row-cols-xl-4`;
 
 const state = {
-  center: null, radius: 5, perPage: 12, page: 0, total: 0,
+  center: null, radius: 5, since: null, exactTime: false, perPage: 12, page: 0, total: 0,
   items: [],                   // alle bisher geladenen Beobachtungen (ungefiltert)
   filters: defaultFilters(),   // { categories: Set, sort }
   selectedId: null,
@@ -198,6 +199,7 @@ async function loadPage(page) {
   try {
     const { total, items } = await fetchObservations({
       ...state.center, radius: state.radius, page, perPage: state.perPage,
+      since: state.since, exactTime: state.exactTime,
     });
     items.forEach((o, i) => {
       if (!cards.has(o.id)) cards.set(o.id, createCard(o, i));
@@ -208,7 +210,7 @@ async function loadPage(page) {
     skeletons = [];
     setBusy(false);
     render();
-    if (state.items.length === 0) setStatus('Keine Beobachtungen gefunden. Versuche einen größeren Radius.');
+    if (state.items.length === 0) setStatus('Keine Beobachtungen gefunden. Versuche einen größeren Radius oder Zeitraum.');
   } catch (err) {
     skeletons = [];
     setBusy(false);
@@ -235,7 +237,13 @@ form.addEventListener('submit', async (e) => {
       setBusy(false);
       return setStatus('Diesen Ort haben wir nicht gefunden. Probiere eine genauere Eingabe.', 'error');
     }
-    Object.assign(state, { center: place, radius: Number(radiusSel.value), perPage: perPage() });
+    const minutes = Number(periodSel.value);
+    Object.assign(state, {
+      center: place, radius: Number(radiusSel.value), perPage: perPage(),
+      // Zeitpunkt einmal pro Suche festlegen, damit „Weitere laden“ dieselbe Grenze nutzt
+      since: periodSel.value ? new Date(Date.now() - minutes * 60_000) : null,
+      exactTime: periodSel.value !== '' && minutes < 1440,
+    });
     layout.hidden = false;
     filterBar.hidden = false;
     ensureMap()?.setSearch(place, state.radius);

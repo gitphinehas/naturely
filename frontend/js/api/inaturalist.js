@@ -3,7 +3,7 @@ import { fetchJson, ApiError } from './http.js';
 
 // API v2 liefert nur die angeforderten Felder (Rison-Syntax).
 const CORE_FIELDS =
-  'id:!t,uri:!t,observed_on:!t,location:!t,' +
+  'id:!t,uri:!t,observed_on:!t,time_observed_at:!t,location:!t,' +
   'photos:(url:!t,attribution:!t),' +
   'taxon:(name:!t,preferred_common_name:!t,iconic_taxon_name:!t)';
 // geoprivacy/taxon_geoprivacy: bei „obscured“ liegt der Kartenpunkt nur ungefähr (Schutz seltener Arten).
@@ -46,8 +46,8 @@ function normalize(obs, center) {
   };
 }
 
-/** Eine Ergebnisseite abrufen. radius in km. */
-export async function fetchObservations({ lat, lng, radius, page = 1, perPage = CONFIG.PER_PAGE_DESKTOP }) {
+/** Eine Ergebnisseite abrufen. radius in km, since: frühester Beobachtungszeitpunkt. */
+export async function fetchObservations({ lat, lng, radius, page = 1, perPage = CONFIG.PER_PAGE_DESKTOP, since, exactTime = false }) {
   const query = (fields) =>
     `${CONFIG.INAT_URL}?${new URLSearchParams({
       lat, lng, radius, page,
@@ -57,6 +57,7 @@ export async function fetchObservations({ lat, lng, radius, page = 1, perPage = 
       order_by: 'observed_on',
       order: 'desc',
       locale: 'de',
+      ...(since && { d1: since.toISOString() }),
       fields,
     })}`;
 
@@ -74,6 +75,9 @@ export async function fetchObservations({ lat, lng, radius, page = 1, perPage = 
   }
   return {
     total: Number(data.total_results) || 0,
-    items: data.results.map((o) => normalize(o, { lat, lng })),
+    // Unter 1 Tag zählt die Uhrzeit: Beobachtungen ohne oder mit älterer Uhrzeit aussortieren
+    items: data.results
+      .filter((o) => !exactTime || new Date(o.time_observed_at ?? 0) >= since)
+      .map((o) => normalize(o, { lat, lng })),
   };
 }
