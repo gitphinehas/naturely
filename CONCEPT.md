@@ -147,7 +147,13 @@ Für den ersten Meilenstein sind folgende Bestandteile vorgesehen:
 **Abgrenzung:** Registrierung, Anmeldung, eigene Datensätze, Datenbank,
 eigene REST-API und Kartenansicht werden für den ersten Meilenstein
 konzeptionell berücksichtigt, aber noch nicht vollständig funktional
-umgesetzt. Leaflet ist für die spätere Kartenfunktion vorgesehen.
+umgesetzt.
+
+**Erweiterung (Aufgabe 3):** Die Kartenansicht (ZF04) ist umgesetzt, dazu
+eine Filterung und Sortierung der Ergebnisse. Dafür kommen zwei
+clientseitige Bibliotheken hinzu, beide lokal eingebunden:
+[Leaflet](https://leafletjs.com/) für die interaktive Karte und
+[Lodash](https://lodash.com/) für Filtern, Sortieren und Zählen.
 
 ### 4.3 Zusätzliche funktionale Anforderungen
 
@@ -420,7 +426,9 @@ angepasst werden.
 ## 7. Technische Leitplanken für den ersten Meilenstein
 
 -   **HTML und CSS:** Struktur und Gestaltung der statischen Seiten
-    sowie der Hauptseite.
+    sowie der Hauptseite. Als CSS-Framework wird Bootstrap 5 verwendet
+    (nur CSS, lokal eingebunden); das Farb- und Schriftkonzept liegt in
+    einer eigenen Theme-Datei.
 -   **Vanilla JavaScript:** Verarbeitung der Formulareingaben,
     Fetch-Anfragen, JSON-Verarbeitung und dynamische Darstellung.
 -   **Fetch API:** Asynchroner Abruf der Daten von iNaturalist und
@@ -432,9 +440,11 @@ angepasst werden.
 -   **Fehlerbehandlung:** Verständliche Rückmeldungen bei
     Netzwerkfehlern, ungültigen Antworten, fehlenden Ergebnissen oder
     nicht verfügbaren Bildern.
--   **Keine Frameworks:** Für den ersten Meilenstein werden weder React,
-    Vue, jQuery, Axios noch andere externe JavaScript-Bibliotheken
-    verwendet.
+-   **Keine JavaScript-Frameworks:** Für den ersten Meilenstein werden
+    weder React, Vue, jQuery, Axios noch andere externe
+    JavaScript-Bibliotheken verwendet. Das Bootstrap-JavaScript ist
+    nicht eingebunden. Ab Aufgabe 3 kommen ausschließlich Leaflet und
+    Lodash hinzu, weiterhin ohne Framework.
 
 ### Vereinfachter Ablauf des Suchvorgangs
 
@@ -532,7 +542,7 @@ klären:
   [Nominatim Usage                                                          Nutzungsbedingungen des
   Policy](https://operations.osmfoundation.org/policies/nominatim/)         Geocoding-Dienstes
 
-  [Leaflet](https://leafletjs.com/)                                         Geplante interaktive Kartenansicht
+  [Leaflet](https://leafletjs.com/)                                         Interaktive Kartenansicht (lokal eingebunden)
 
   [DM Sans](https://fonts.google.com/specimen/DM+Sans)                      Schrift für Fließtexte und UI
 

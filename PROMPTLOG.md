@@ -117,3 +117,76 @@ ChatGPT -- GPT-6
 - „Backend-Fetch" und „AJAX" sind im ersten Meilenstein clientseitiges JavaScript und liegen deshalb in `js/api/` bzw. `js/ui/`.
 
 ------------------------------------------------------------------------
+
+## 4. Einbinden von Bootstrap
+
+**Modell:** Claude Sonnet 5.5
+
+**Prompt:**
+
+> *(Anhang: naturely.zip)*
+>
+> Hier der aktuelle Stand des Projekts. Bitte ersätze so viel CSS wie möglich durch Bootstrap
+> Komponenten. Das endergebnis soll möglichst nah am jetzigen stand sein, darf aber schöner/ optimiert
+> oder durch animationen erweitert sein.
+>
+
+**Zusammenfassung der Antwort:**
+
+- '/vendor/bootstrap' wurde erstellt, darin die Library und Lizenz
+- alle html seiten wurden überarbeitet, CSS durch Bootstrap Komponenten ersetzt
+- die Farbpalette, die Schriften, die Pillen-Buttons und die Akzent-Variante btn-accent sind Theme-Code, kein Bootstrap
+- neue Animationen: Einblenden von Hero und Kacheln (gestaffelt), Hover-Effekt mit Bildzoom auf den Kacheln, animierter Nav-Unterstrich, Skeleton-Kacheln und Spinner beim Laden. Alles ist für prefers-reduced-motion abgeschaltet
+
+
+------------------------------------------------------------------------
+
+## 5. Hinzufügen der Form Validierung
+
+**Modell:** Claude Sonnet 5.5
+
+**Prompt:**
+
+>
+> Das Formular für Registrierung und Anmeldung soll eine clientseitige Validierung im Browser erhalten.
+> Welche Felder die Formulare enthalten, sollte zum thema der Website und der geplanten Fähigkeit, von
+> Nutzern Beobachtungen hochladen zu können, passen. Das Registrierungsformular muss jedoch mindestens
+> Felder für die E-Mail- Adresse, das Passwort und die Bestätigung des Passworts enthalten.Die
+> Fehlermeldung bei falschen eingaben soll aussagekräfigt sein.
+>
+
+**Zusammenfassung der Antwort:**
+
+- Die Prüfung nutzt HTML5-Attribute und die Constraint Validation API. js/forms.js ergänzt deutsche Texte und Bootstrap-Statusklassen. Fehler erscheinen beim Verlassen eines Feldes und verschwinden live, sobald die Eingabe stimmt. Beim Absenden springt der Fokus zum ersten Fehler, oben erscheint eine Zusammenfassung. Pflichtfelder haben ein rotes *, Screenreader hören „Pflichtfeld“, optionale Felder sind mit „(optional)“ markiert.
+
+
+------------------------------------------------------------------------
+
+## 6. Hinzufügen von Karte und Filter
+
+**Modell:** Claude Sonnet 5.5
+
+**Prompt:**
+
+> *(Anhang: naturely.zip)*
+>
+> Hier der aktuelle Stand des Projekts. Wir wollen nun folgende Features über lokale Libraries einbinden:
+>
+> * Interaktive Karte mit leaflet - Jede Beobachtung mit gültigen Koordinaten bekommt einen Marker. -
+> Klick auf einen Marker zeigt Artname, Foto, Datum und Entfernung. - Klick auf eine Ergebniskachel hebt
+> den entsprechenden Kartenmarker hervor. - Klick auf einen Kartenmarker hebt die zugehörige Kachel
+> hervor. - Der Suchstandort wird mit einem eigenen Marker gekennzeichnet. - Der Suchradius wird als
+> Kreis dargestellt.
+> wenn du dazu die anzahl der Suchergebnisse der API verringern würdest, ist das okay. Denke an die
+> anpassung für mobile ansicht.
+> * Interaktive Filterung mit Lodash - Filterung der Suche anhand passender Kategorien sowie sortierung
+>
+
+**Zusammenfassung der Antwort:**
+
+- '/vendor/leaflet' und '/vendor/lodash' und deren Inhalt wurden erstellt
+- außerdem Karten js in 'js/ui/map.js' und Filterung in 'js/data/filters'
+- Anpassung der 'README.md'
+
+
+------------------------------------------------------------------------
