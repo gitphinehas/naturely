@@ -23,6 +23,9 @@ const filterBar = $('filter-bar');
 const chips = $('category-chips');
 const sortSel = $('sort');
 const resetBtn = $('filter-reset');
+const sortGroup = $('sort-group');
+// Unterhalb des Bootstrap-Breakpoints lg (Handy, Tablet) wird zwischen Liste und Karte gewechselt
+const compact = window.matchMedia('(max-width: 991.98px)');
 
 const GRID = 'row row-cols-1 row-cols-sm-2 g-4 list-unstyled mb-0';
 const GRID_FULL = `${GRID} row-cols-lg-3 row-cols-xl-4`;
@@ -33,6 +36,8 @@ const state = {
   filters: defaultFilters(),   // { categories: Set, sort }
   selectedId: null,
   busy: false,
+  view: 'list',       // Handy/Tablet: 'list' | 'map'
+  desktopMap: true,   // Desktop: Karte neben der Liste ein-/ausgeblendet
 };
 const cards = new Map(); // id -> <li>, damit Kacheln beim Filtern/Sortieren nur umsortiert statt neu gebaut werden
 let skeletons = [];
@@ -69,23 +74,46 @@ function ensureMap() {
     onDeselect: (id) => {
       if (state.selectedId === id) clearSelection(); // ignoriert Popups, die beim Wechsel zu einer anderen Auswahl schließen
     },
-    onShowInList: (id) => revealCard(id),
+    onShowInList: (id) => {
+      if (compact.matches) setView('list');
+      revealCard(id);
+    },
     onTileError: () => { $('map-note').hidden = false; },
   });
   return map;
 }
 
-function setMapVisible(show) {
-  mapCol.hidden = !show;
-  listCol.classList.toggle('col-lg-7', show);
-  listCol.classList.toggle('col-lg-12', !show);
-  grid.className = show ? GRID : GRID_FULL;
-  mapToggle.setAttribute('aria-expanded', String(show));
-  mapToggle.textContent = show ? 'Karte ausblenden' : 'Karte einblenden';
-  if (show && map) {
+/** Überträgt state.view bzw. state.desktopMap auf die Seite (je nach Bildschirmbreite). */
+function applyLayout() {
+  const available = Boolean(window.L);
+  const isCompact = compact.matches;
+  const showMap = available && (isCompact ? state.view === 'map' : state.desktopMap);
+  const showList = !isCompact || !showMap;
+
+  mapCol.hidden = !showMap;
+  grid.hidden = !showList; // nur das Raster: „Weitere Beobachtungen laden“ bleibt sichtbar
+  sortGroup.classList.toggle('d-none', !showList);
+  listCol.classList.toggle('col-lg-7', showMap);
+  listCol.classList.toggle('col-lg-12', !showMap);
+  grid.className = showMap ? GRID : GRID_FULL;
+
+  if (isCompact) {
+    mapToggle.textContent = showMap ? 'Zur Liste wechseln' : 'Zur Karte wechseln';
+    mapToggle.removeAttribute('aria-expanded');
+  } else {
+    mapToggle.textContent = showMap ? 'Karte ausblenden' : 'Karte einblenden';
+    mapToggle.setAttribute('aria-expanded', String(showMap));
+  }
+
+  if (showMap && map) {
     map.invalidate();
     if (state.selectedId != null) map.highlight(state.selectedId);
   }
+}
+
+function setView(view) {
+  state.view = view;
+  applyLayout();
 }
 
 /* ---------- Auswahl (Kachel <-> Marker) ---------- */
@@ -116,7 +144,13 @@ grid.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-action="select"]');
   if (!btn) return;
   const id = Number(btn.closest('[data-id]').dataset.id);
-  if (state.selectedId === id) clearSelection();
+  if (compact.matches && map) {
+    // Liste und Karte sind nie gleichzeitig sichtbar: zur Karte wechseln und den Marker zeigen
+    setView('map');
+    if (state.selectedId === id) map.highlight(id);
+    else select(id, 'list');
+    mapCol.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+  } else if (state.selectedId === id) clearSelection();
   else select(id, 'list');
 });
 
@@ -239,12 +273,18 @@ resetBtn.addEventListener('click', () => {
   render();
 });
 
-mapToggle.addEventListener('click', () => setMapVisible(mapCol.hidden));
+mapToggle.addEventListener('click', () => {
+  if (compact.matches) return setView(state.view === 'map' ? 'list' : 'map');
+  state.desktopMap = !state.desktopMap;
+  applyLayout();
+});
+
+compact.addEventListener('change', applyLayout);
 
 /* ---------- Start ---------- */
 
 renderSortOptions(sortSel);
 if (!window.L) {
   console.warn('Leaflet nicht geladen – die Seite läuft ohne Karte.');
-  setMapVisible(false);
 }
+applyLayout();

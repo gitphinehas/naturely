@@ -106,6 +106,8 @@ h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .search-card { margin-top: -2rem; position: relative; z-index: 1; }
 .card { --bs-card-bg: var(--nat-white); --bs-card-border-width: 0; --bs-card-border-radius: 14px;
   --bs-card-inner-border-radius: 14px; box-shadow: var(--nat-shadow); }
+/* Bild (auch beim Hover-Zoom) und Platzhalter an den oberen Kartenecken abschneiden */
+.card > .ratio:first-child { overflow: hidden; border-radius: var(--bs-card-border-radius) var(--bs-card-border-radius) 0 0; isolation: isolate; }
 .card-footer { border-top: 1px solid var(--bs-border-color); }
 .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgb(35 61 50 / 0.3); }
@@ -145,13 +147,14 @@ h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .leaflet-container { font-family: var(--bs-body-font-family); }
 .leaflet-container a.btn { color: var(--bs-btn-color); }
 .leaflet-container a.btn:hover { color: var(--bs-btn-hover-color); }
-.map-col { position: sticky; top: var(--nav-h); z-index: 2; align-self: flex-start; background: var(--bs-body-bg); padding-bottom: 0.5rem; }
-.map-box { height: 38vh; min-height: 220px; border-radius: 14px; box-shadow: var(--nat-shadow); }
-#results > li { scroll-margin-top: calc(var(--nav-h) + max(38vh, 220px) + 1.5rem); } /* Kachel nicht unter der Karte verstecken */
+/* Handy und Tablet: entweder Liste oder Karte, die Karte dafür groß */
+.map-col { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.map-box { height: 70vh; height: 70svh; min-height: 360px; border-radius: 14px; box-shadow: var(--nat-shadow); }
+#results > li { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+/* Desktop: Karte bleibt neben der Liste stehen */
 @media (min-width: 992px) {
-  .map-col { top: calc(var(--nav-h) + 1rem); background: transparent; padding-bottom: 0; }
-  .map-box { height: calc(100vh - var(--nav-h) - 2.5rem); min-height: 360px; }
-  #results > li { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .map-col { position: sticky; top: calc(var(--nav-h) + 1rem); z-index: 2; align-self: flex-start; }
+  .map-box { height: calc(100vh - var(--nav-h) - 2.5rem); }
 }
 .card.is-selected, .card.is-selected:hover { box-shadow: 0 0 0 3px var(--nat-ochre), 0 10px 24px rgb(35 61 50 / 0.3); }
 

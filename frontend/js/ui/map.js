@@ -73,6 +73,7 @@ export function createMap(container, { onSelect, onDeselect, onShowInList, onTil
   const markerLayer = L.layerGroup().addTo(map);
   const markers = new Map(); // id -> L.Marker
   let activeId = null;
+  let pendingBounds = null; // Suche lief, während die Karte ausgeblendet war
 
   const resetActiveIcon = () => {
     const prev = markers.get(activeId);
@@ -102,6 +103,8 @@ export function createMap(container, { onSelect, onDeselect, onShowInList, onTil
 
       map.invalidateSize();
       map.fitBounds(circle.getBounds(), { padding: [16, 16] });
+      // Ohne sichtbare Fläche stimmt der Zoom nicht -> beim Einblenden nachholen
+      pendingBounds = container.clientWidth ? null : circle.getBounds();
     },
 
     /** Marker mit der übergebenen (gefilterten) Liste abgleichen: fehlende entfernen, neue anlegen. */
@@ -147,6 +150,12 @@ export function createMap(container, { onSelect, onDeselect, onShowInList, onTil
       map.closePopup();
     },
 
-    invalidate: () => map.invalidateSize(),
+    invalidate() {
+      map.invalidateSize();
+      if (pendingBounds && container.clientWidth) {
+        map.fitBounds(pendingBounds, { padding: [16, 16], animate: false });
+        pendingBounds = null;
+      }
+    },
   };
 }
