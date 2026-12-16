@@ -8,7 +8,7 @@ const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export const SORTS = {
   'date-desc': { label: 'Neueste zuerst', by: [(o) => o.date ?? ''], order: ['desc'] },
   'date-asc': { label: 'Älteste zuerst', by: [(o) => o.date ?? '9999-12-31'], order: ['asc'] },
-  distance: { label: 'Nächste zuerst', by: [(o) => o.distanceKm ?? Infinity], order: ['asc'] }, // ohne Ort ans Ende
+  distance: { label: 'Näheste zuerst', by: [(o) => o.distanceKm ?? Infinity], order: ['asc'] }, // ohne Ort ans Ende
   name: { label: 'Name A–Z', by: [(o) => plain(o.name)], order: ['asc'] },
 };
 
