@@ -205,6 +205,7 @@ form.addEventListener('submit', async (e) => {
     layout.hidden = false;
     filterBar.hidden = false;
     ensureMap()?.setSearch(place, state.radius);
+    mapToggle.hidden = !map; // Schalter erst nach erfolgreicher Ortssuche zeigen (und nur, wenn Leaflet geladen ist)
     setBusy(false);
     await loadPage(1);
   } catch (err) {
@@ -243,9 +244,7 @@ mapToggle.addEventListener('click', () => setMapVisible(mapCol.hidden));
 /* ---------- Start ---------- */
 
 renderSortOptions(sortSel);
-if (window.L) {
-  mapToggle.hidden = false;
-} else {
+if (!window.L) {
   console.warn('Leaflet nicht geladen – die Seite läuft ohne Karte.');
   setMapVisible(false);
 }
